@@ -289,6 +289,16 @@ public class FeedManager {
             }
         }
 
+        // check if there's a player object with a matching name, to fix duplicating feeds after re-import.
+        for (int i = 0; i < feeds.size(); i++) {
+            Feed feed = feeds.get(i);
+            if (feed.player == null || player == null) continue;
+            if (feed.player.name.equals(player.name)) {
+                feed.load(player);
+                return;
+            }
+        }
+
         Feed feed = getIdleFeed();
 
         if (feed != null) {
