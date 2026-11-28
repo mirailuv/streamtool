@@ -25,7 +25,9 @@ public class AutoUpdate {
                     } catch (InterruptedException e) {}
 
                     if (!run.timer.isRunning) isRunning = false;
-                    if (run.timer.time + (Main.abDelay / 1000) > run.timer.duration) isRunning = false;
+
+                    // end AutoUpdate 5 seconds before the timer is out
+                    if (run.timer.time + 5 > run.timer.duration) isRunning = false;
                 }
             }      
         }.start();

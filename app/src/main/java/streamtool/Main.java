@@ -22,7 +22,6 @@ import common.FileSelect;
 
 public class Main {
 
-    static Long abDelay = 0L;
     static boolean top = true;
 
     static boolean seedDone = false;
@@ -52,7 +51,6 @@ public class Main {
 
         run.feedCount = run.obsLayout.optInt("feedCount", 8);
 
-        abDelay = run.obsLayout.optLong("switchDelay", 0L);
         run.mostPercent = run.obsLayout.optBoolean("mostPercent", false);
 
         run.imagePath = (String) run.paths.get("heads");
@@ -98,6 +96,8 @@ public class Main {
 
         FeedManager.init(run, data);
         LinkManager.init(data, run);
+
+        FeedManager.timeout = run.obsLayout.optLong("feedTimeout", 20000L);
 
         if (run.obsLayout.optBoolean("perchTimerEnabled", false)) Perch.start(run, data);
 

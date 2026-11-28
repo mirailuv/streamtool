@@ -42,7 +42,7 @@
 		"gen_images": "/home/me/MCRL Streaming/streamtool/gen_images/"
 	},
 	"portRange": 7000,
-	"switchDelay": 4500,
+	"feedTimeout": 20000,
 	"bgIds": {
 		"l1": 5,
 		"l2": 8,

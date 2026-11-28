@@ -223,7 +223,7 @@ public class CommandManager {
         run.seediconPath = (String) run.paths.get("seed_icons");
         run.seedimagePath = (String) run.paths.get("seed_images");
 
-        Main.abDelay = run.obsLayout.optLong("switchDelay", 0L);
+        FeedManager.timeout = run.obsLayout.optLong("feedTimeout", 20000L);
 
         run.updateInterval = run.obsLayout.optLong("updateInterval", 1000L);
 
