@@ -883,6 +883,7 @@ public class CommandManager {
     int killfeedsCommand() {
         System.out.println("Killing all feeds");
         Streamlink.killAll();
+        FeedManager.requestFeedReset();
         return 1;
     }
 

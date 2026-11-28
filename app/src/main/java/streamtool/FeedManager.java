@@ -37,9 +37,7 @@ public class FeedManager {
 
         run.client.clearLinks(run.feedCount);
 
-        for (int i = 0; i < run.feedCount; i++) {
-            feeds.add(new Feed("feed" + i));
-        }
+        resetFeeds();
 
         // create a separate thread to run feed changes in a queue
         new Thread(new Runnable() {
@@ -60,8 +58,23 @@ public class FeedManager {
         }).start();
     }
 
+    static void resetFeeds() {
+        feeds = new ArrayList<>();
+        for (int i = 0; i < run.feedCount; i++) {
+            feeds.add(new Feed("feed" + i));
+        }
+    }
+
     static void stop() {
         running = false;
+    }
+
+    static void requestFeedReset() {
+        queue.add(new FeedRequest() {
+            void execute() {
+                resetFeeds();
+            }
+        });
     }
 
     // create a request and put it in a queue to be executed in the feed manager thread
