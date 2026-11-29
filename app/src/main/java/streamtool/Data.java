@@ -144,7 +144,7 @@ public class Data {
         try {
             updateSplits();
         } catch (Exception e) {
-            System.out.println("Error updating splits");
+            //System.out.println("Error updating splits");
             return new String[0];
         }
 
