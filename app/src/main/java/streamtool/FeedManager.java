@@ -63,6 +63,7 @@ public class FeedManager {
         for (int i = 0; i < run.feedCount; i++) {
             feeds.add(new Feed("feed" + i));
         }
+        run.client.clearLinks(run.feedCount);
     }
 
     static void stop() {
