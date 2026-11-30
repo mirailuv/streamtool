@@ -95,7 +95,7 @@ public class CommandManager {
 
     int testCommand() {
 
-        run.client.requestFeedStatus("feed1");
+        System.out.println("beep");
 
         return 1;
     }
@@ -214,6 +214,8 @@ public class CommandManager {
             System.out.println("Layout is null, this may be due to invalid json");
             return 0;
         }
+
+        Main.apiPoints = run.obsLayout.optBoolean("apiPoints", false);
 
         run.scenes = (JSONObject) run.obsLayout.get("scenes");
         run.audio = (JSONObject) run.obsLayout.get("audio");
@@ -831,43 +833,67 @@ public class CommandManager {
             return 1;
         }
 
-        // check match ids
+        JSONObject lb;
+        JSONObject avg;
 
-        boolean test = true;
-        for (int i = 1; i <= seedcount; i++) {
-            if (run.getMatchId(i) == -1) test = false;
-        }
+        if (Main.apiPoints) {
+            JSONObject d = LeagueApi.getStandings(data.leagueNumber, data.weekNumber);
 
-        if (!test) {
-            // check again if only last id is missing
-            boolean test2 = true;
-            for (int i = 1; i < seedcount; i++) if (run.getMatchId(i) == -1) test2 = false;
-
-            // run autodl if only missing last id and if seedcount is set to current seed
-            if (test2 && seedcount == data.currentSeed) {
-                int dl = run.commandManager.execute(run.commandParser.getCommand("match autodl"));
-                if (dl != 1) {
-                    System.out.println("Failed to download missing seed");
-                    return 0;
-                }
-            } else {
-                System.out.println("Missing match ids");
+            if (d == null) {
+                System.out.println("Failed to retrieve standings");
                 return 0;
             }
+
+            lb = d.optJSONObject("current", null);
+            avg = d.optJSONObject("mw", null);
+
+            if (lb == null || avg == null) {
+                System.out.println("Failed to retrieve standings");
+                return 0;
+            }
+
+        } else {
+
+            // check match ids
+
+            boolean test = true;
+            for (int i = 1; i <= seedcount; i++) {
+                if (run.getMatchId(i) == -1) test = false;
+            }
+
+            if (!test) {
+                // check again if only last id is missing
+                boolean test2 = true;
+                for (int i = 1; i < seedcount; i++) if (run.getMatchId(i) == -1) test2 = false;
+
+                // run autodl if only missing last id and if seedcount is set to current seed
+                if (test2 && seedcount == data.currentSeed) {
+                    int dl = run.commandManager.execute(run.commandParser.getCommand("match autodl"));
+                    if (dl != 1) {
+                        System.out.println("Failed to download missing seed");
+                        return 0;
+                    }
+                } else {
+                    System.out.println("Missing match ids");
+                    return 0;
+                }
+            }
+
+            boolean b = Leaderboard.genLeaderboard(seedcount, data, run);
+            if (!b) {
+                System.out.println("Failed to generate leaderboard");
+                return 0;
+            }
+
+            // get the lb data
+            lb = Api.readJSON(Paths.get("lb_data", "leaderboard.json").toFile());
+
+            // get mw data
+            avg = Leaderboard.genAvgLeaderboard(lb, data, run, false);
         }
 
-        boolean b = Leaderboard.genLeaderboard(seedcount, data, run);
-        if (!b) {
-            System.out.println("Failed to generate leaderboard");
-            return 0;
-        }
-
-        // generate a new lb image
-        JSONObject lb = Api.readJSON(Paths.get("lb_data", "leaderboard.json").toFile());
+        // generate images
         ImageGen.leaderboard(lb, data.currentSeed, Main.getSeedcount(data.leagueNumber));
-
-        // generate multi-week average board
-        JSONObject avg = Leaderboard.genAvgLeaderboard(lb, data, run, false);
         ImageGen.averages(avg);
 
         // refresh the images

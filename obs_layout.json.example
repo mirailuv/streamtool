@@ -54,5 +54,6 @@
 	"mostPercent": false,
 	"updateInterval": 1000,
 	"perchTimerEnabled": false,
-	"perchCorner": "bottom-right"
+	"perchCorner": "bottom-right",
+	"apiPoints": true
 }

@@ -375,9 +375,11 @@ public class ImageGen {
             JSONObject o = players.getJSONObject(i);
             String name = o.getString("name");
             String perf = o.getString("perfMulti");
+            String perfs = perf;
+            String weeklyPerf = o.optString("perfRounded", "50.0%");
             String weeks = o.optString("weeks", "");
 
-            if (perf.equals("100.0%")) perf = "Winner";
+            if (weeklyPerf.equals("100.0%")) perfs = "Winner  " + perf;
 
             int height = width/5;
             int margin = width/60;
@@ -400,9 +402,9 @@ public class ImageGen {
 
             if (i < promotions) g.setBackground(promote);
             if (i >= players.length() - demotions) g.setBackground(demote);
-            if (perf.equals("0.0%")) {
+            if (perfs.equals("0.0%")) {
                 if (lb.optBoolean("initial", false) && weeks.equals("")) {
-                    perf = "None";
+                    perfs = "None";
                 } else if (demotions > 0) {
                     g.setBackground(demote);
                 }
@@ -415,7 +417,7 @@ public class ImageGen {
             g.drawString(name, height + margin, (height + margin) / 2 - margin);
             g.setColor(gray);
             g.setFont(new Font("Mojang", 1, fontsize));
-            g.drawString(perf, height + margin, height - margin);
+            g.drawString(perfs, height + margin, height - margin);
             g.drawString(weeks, width - (Math.round(fontsize * 0.75f) * weeks.length()) - margin, height - margin);
 
             g.dispose();

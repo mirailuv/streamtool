@@ -26,6 +26,8 @@ public class Main {
 
     static boolean seedDone = false;
 
+    static boolean apiPoints = false;
+
     public static void main(String[] args) throws URISyntaxException, InterruptedException, IOException {
 
         Files.createDirectories(Paths.get("lb_data", "matches"));
@@ -98,6 +100,8 @@ public class Main {
         LinkManager.init(data, run);
 
         FeedManager.timeout = run.obsLayout.optLong("feedTimeout", 20000L);
+
+        Main.apiPoints = run.obsLayout.optBoolean("apiPoints", false);
 
         if (run.obsLayout.optBoolean("perchTimerEnabled", false)) Perch.start(run, data);
 
