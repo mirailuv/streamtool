@@ -91,32 +91,36 @@ public class FeedManager {
 
         loadPlayer(player);
 
+        ArrayList<Player> newPovs = new ArrayList<>();
+
+        for (int i = 0; i < povs.size(); i++) newPovs.add(povs.get(i));
+
         if (isOnActive(player)) {
             // if requested player is already shown on screen
 
             // get the player's current position (p2)
             int p2 = p;
-            for (int i = 0; i < povs.size(); i++) {
-                if (povs.get(i) == player) p2 = i;
+            for (int i = 0; i < newPovs.size(); i++) {
+                if (newPovs.get(i) == player) p2 = i;
             }
 
             // get the player in the requested position
-            Player other = povs.get(p - 1);
+            Player other = newPovs.get(p - 1);
 
             // swap the players
-            povs.set(p2, other);          
-            povs.set(p - 1, player);
+            newPovs.set(p2, other);          
+            newPovs.set(p - 1, player);
         } else {
             // if not
 
             // replace the selected pos with the requested player if possible, or just add them to last possible one
             if (p <= activeFeeds) {
-                povs.set(p - 1, player);
-            } else povs.add(player);
+                newPovs.set(p - 1, player);
+            } else newPovs.add(player);
         }
 
         // request changing the povs
-        requestSetActiveFeeds(povs);
+        requestSetActiveFeeds(newPovs);
     }
 
     static boolean isOnActive(Player player) {
@@ -304,6 +308,8 @@ public class FeedManager {
 
         if (feed != null) {
             feed.load(player);
+        } else {
+            System.out.println("Feed is null");
         }
     }
 
