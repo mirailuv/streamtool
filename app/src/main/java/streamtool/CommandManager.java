@@ -852,6 +852,8 @@ public class CommandManager {
                 return 0;
             }
 
+            data.updatePoints(lb);
+
         } else {
 
             // check match ids

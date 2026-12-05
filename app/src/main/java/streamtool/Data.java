@@ -817,4 +817,20 @@ public class Data {
         if (index < players.length) players[index].twitch = twitch;
         if (!twitch.equals("none")) players[index].live = true; else players[index].twitch = "";
     }
+
+    void updatePoints(JSONObject lb) {
+        JSONArray players = lb.optJSONArray("players", null);
+        if (players == null) return;
+
+        for (int i = 0; i < players.length(); i++) {
+            JSONObject plObject = players.optJSONObject(i, null);
+            if (plObject == null) continue;
+
+            Player player = getPlayer(plObject.optString("name"));
+            if (player == null) continue;
+
+            player.lb_points = plObject.optInt("points");
+            player.lb_time = plObject.optInt("averageMs");
+        }
+    }
 }

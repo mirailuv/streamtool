@@ -93,6 +93,7 @@ public class LeagueApi {
                 String avgStr = avgMinStr + ":" + avgSecStr + "." + avgMsStr;
 
                 p.put("average", avgStr);
+                p.put("averageMs", average);
 
                 if (!p.getString("perfRounded").equals("200.0%")) {
                     players.put(p);
